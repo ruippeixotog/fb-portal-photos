@@ -13,11 +13,11 @@ val fbProps = Properties().apply {
 fun quoted(value: String?) = "\"" + (value ?: "") + "\""
 
 android {
-    namespace = "com.fbportalphotos"
+    namespace = "net.ruippeixotog.fbportalphotos"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.fbportalphotos"
+        applicationId = "net.ruippeixotog.fbportalphotos"
         minSdk = 28
         targetSdk = 35
         versionCode = 1

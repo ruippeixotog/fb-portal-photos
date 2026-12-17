@@ -1,4 +1,4 @@
-package com.fbportalphotos
+package net.ruippeixotog.fbportalphotos
 
 import android.content.Intent
 import android.service.dreams.DreamService

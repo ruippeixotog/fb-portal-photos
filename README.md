@@ -29,7 +29,7 @@ Needs JDK 17 and the Android SDK (`brew install --cask temurin@17 android-comman
 export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell pm grant com.fbportalphotos android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant net.ruippeixotog.fbportalphotos android.permission.WRITE_SECURE_SETTINGS
 ```
 
 The last command lets the app's **Show photos when idle** button set itself as the Portal's screensaver.

@@ -1,4 +1,4 @@
-package com.fbportalphotos
+package net.ruippeixotog.fbportalphotos
 
 import android.content.Context
 import androidx.work.Constraints

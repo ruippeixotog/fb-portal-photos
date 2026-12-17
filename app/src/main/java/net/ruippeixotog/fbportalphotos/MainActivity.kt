@@ -1,4 +1,4 @@
-package com.fbportalphotos
+package net.ruippeixotog.fbportalphotos
 
 import android.app.Activity
 import android.app.AlertDialog
