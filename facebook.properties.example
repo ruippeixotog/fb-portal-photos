@@ -1,0 +1,5 @@
+# Copy to facebook.properties and fill in from the Meta app dashboard.
+# App ID: shown at the top of the app dashboard.
+# Client token: App settings > Advanced > Security > Client token.
+fb.appId=
+fb.clientToken=

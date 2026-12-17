@@ -1,0 +1,52 @@
+# FB Photos for Portal
+
+An Android app for a Facebook (Meta) Portal that shows your Facebook photos as a full-screen, shuffled
+slideshow whenever the Portal is idle.
+
+- Connects with Facebook's device login: the Portal shows a code (and a QR code), you enter it at
+  facebook.com/device on your phone.
+- The app icon opens the setup screen until Facebook is connected, and the slideshow after that.
+  The gear in the slideshow's top-right corner opens settings; a tap anywhere else closes it.
+- Settings: which photos (posted by you, tagged with you, or both), how often they change, and whether
+  to show the time and weather or the date each photo was posted.
+- Clock, date and current weather in the corner of the slideshow. Weather comes from Open-Meteo; the
+  location (and °C/°F) from an IP lookup on ipwho.is, refreshed daily.
+- Keeps the login alive by extending the token daily, the same way Meta's Android SDK does
+  (`grant_type=fb_extend_sso_token`). That endpoint is undocumented; if it stops working, the app shows
+  a "Reconnect" banner and the user repeats the device login (about every 60 days).
+- Re-fetches the photo list every 6 hours (Facebook image URLs expire) and caches up to 400 MB of photos.
+
+## Facebook setup
+
+Follow [docs/facebook-setup.md](docs/facebook-setup.md). It covers registering as a Meta developer,
+creating the app, adding the photos permission, turning on device login, and adding Testers.
+
+## Build and install
+
+Needs JDK 17 and the Android SDK (`brew install --cask temurin@17 android-commandlinetools`).
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant com.portalfbframe android.permission.WRITE_SECURE_SETTINGS
+```
+
+The last command lets the app's **Show photos when idle** button set itself as the Portal's screensaver.
+
+The Portal launcher puts its own screensaver back every time it starts (for example after a reboot).
+Once FB Photos has been chosen, it restores itself straight away when it's running, within a few
+minutes of a reboot, and otherwise within 15 minutes.
+
+If the Immortal launcher is installed, turn off **Settings → Screensaver → Show the photo-frame
+screensaver** in Immortal first. Otherwise Immortal opens its own photo frame on top of this one.
+
+## Icon
+
+The launcher icon is drawn in `art/*.svg` and rendered to fixed-size bitmaps, because the Portal
+launcher draws vector icons at 1x and scales them up:
+
+```bash
+rsvg-convert -w 432 -h 432 art/icon_background.svg -o app/src/main/res/drawable-nodpi/ic_launcher_background.png
+rsvg-convert -w 432 -h 432 art/icon_foreground.svg -o app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
+```

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#1877F2</item>
+        <item name="android:colorPrimary">#1877F2</item>
+        <item name="android:windowBackground">#F4F5F7</item>
+        <item name="android:statusBarColor">#F4F5F7</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="SlideshowTheme" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Two stacked photos as white outlines, scaled to sit inside the launcher's visible area. -->
+  <g transform="translate(54 54) scale(0.74) translate(-54.5 -54)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37,40 L37,36 Q37,31 42,31 L77,31 Q82,31 82,36 L82,63 Q82,68 77,68 L75,68" stroke-opacity="0.8"/>
+    <path d="M32,40 L70,40 Q75,40 75,45 L75,72 Q75,77 70,77 L32,77 Q27,77 27,72 L27,45 Q27,40 32,40 Z" fill="#FFFFFF" fill-opacity="0.15"/>
+    <path d="M32,72 L44,58 L52,66 L58,60 L70,72"/>
+    <circle cx="62" cy="50" r="4"/>
+  </g>
+</svg>
