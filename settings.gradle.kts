@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "portal-fb-frame"
+rootProject.name = "fb-portal-photos"
 include(":app")

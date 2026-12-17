@@ -1,4 +1,4 @@
-package com.portalfbframe
+package com.fbportalphotos
 
 import android.content.Context
 import android.util.Log

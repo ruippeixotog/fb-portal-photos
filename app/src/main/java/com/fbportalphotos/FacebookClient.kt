@@ -1,4 +1,4 @@
-package com.portalfbframe
+package com.fbportalphotos
 
 import org.json.JSONObject
 import java.io.IOException

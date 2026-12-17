@@ -1,8 +1,8 @@
-package com.portalfbframe
+package com.fbportalphotos
 
 import android.app.Application
 
-class FrameApp : Application() {
+class FbPhotosApp : Application() {
     override fun onCreate() {
         super.onCreate()
         SyncWorker.schedule(this)

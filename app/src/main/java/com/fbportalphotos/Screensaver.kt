@@ -1,4 +1,4 @@
-package com.portalfbframe
+package com.fbportalphotos
 
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -33,7 +33,7 @@ object Screensaver {
     private const val ENABLED = "screensaver_enabled"
     private const val ON_SLEEP = "screensaver_activate_on_sleep"
 
-    private fun component(context: Context) = ComponentName(context, FrameDreamService::class.java)
+    private fun component(context: Context) = ComponentName(context, PhotosDreamService::class.java)
 
     /** The setting may hold the short (`pkg/.Class`) or full form of each component, comma-separated. */
     fun isSelected(context: Context): Boolean {

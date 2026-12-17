@@ -1,4 +1,4 @@
-package com.portalfbframe
+package com.fbportalphotos
 
 import android.content.Intent
 import android.service.dreams.DreamService
@@ -7,7 +7,7 @@ import android.service.dreams.DreamService
  * Screensaver entry point. Portal OS closes interactive screensaver UIs within about a second, so the
  * screensaver only launches [SlideshowActivity] (which keeps the screen on) and ends itself.
  */
-class FrameDreamService : DreamService() {
+class PhotosDreamService : DreamService() {
     override fun onDreamingStarted() {
         super.onDreamingStarted()
         startActivity(

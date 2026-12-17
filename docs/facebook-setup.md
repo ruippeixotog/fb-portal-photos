@@ -19,7 +19,7 @@ matching item is the right one.
 ## Part B: create the app
 
 1. Open https://developers.facebook.com/apps/creation/
-2. **App details**: enter an app name (for example `Photo Frame`) and your contact email. Click **Next**.
+2. **App details**: enter an app name (for example `FB Photos`) and your contact email. Click **Next**.
 3. **Use cases**: select **Authenticate and request data from users with Facebook Login**.
    Click **Next**.
 4. **Business**: select **I don't want to connect a business portfolio yet.** Click **Next**.
