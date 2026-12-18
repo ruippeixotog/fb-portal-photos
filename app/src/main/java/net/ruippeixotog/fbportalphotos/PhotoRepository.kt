@@ -12,7 +12,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Keeps the Facebook login alive, the list of photos to show, and a disk cache of downloaded images.
+ * Keeps the list of photos to show and a disk cache of downloaded images.
  * Facebook's image URLs expire, so the list is re-fetched on every sync and whenever a download fails.
  */
 class PhotoRepository(private val context: Context) {
@@ -23,13 +23,12 @@ class PhotoRepository(private val context: Context) {
     private val maxSide: Int
         get() = context.resources.displayMetrics.let { maxOf(it.widthPixels, it.heightPixels) }
 
-    /** Refreshes the login if due, then re-fetches the photo list. Returns the number of photos. */
+    /** Re-fetches the photo list. Returns the number of photos. */
     @Synchronized
     fun sync(): Int {
         val token = prefs.accessToken ?: throw IOException("Not connected to Facebook")
         try {
-            val current = maybeExtendToken(token)
-            val photos = FacebookClient.listPhotos(current, prefs.filter, maxSide)
+            val photos = FacebookClient.listPhotos(token, prefs.filter, maxSide)
             saveIndex(photos)
             prefs.lastSync = System.currentTimeMillis()
             prefs.lastError = null
@@ -40,23 +39,6 @@ class PhotoRepository(private val context: Context) {
         } catch (e: IOException) {
             prefs.lastError = "Couldn't reach Facebook. Check the Wi-Fi connection."
             throw e
-        }
-    }
-
-    /** Extends the token at most once a day, mirroring Meta's SDK. Failures keep the current token. */
-    private fun maybeExtendToken(token: String): String {
-        if (System.currentTimeMillis() - prefs.lastTokenRefresh < DAY_MS) return token
-        return try {
-            val info = FacebookClient.extendToken(token)
-            saveToken(prefs, info)
-            info.token
-        } catch (e: GraphException) {
-            if (e.isAuthError) throw e
-            Log.w(TAG, "Token extension failed", e)
-            token
-        } catch (e: IOException) {
-            Log.w(TAG, "Token extension failed", e)
-            token
         }
     }
 
@@ -153,7 +135,6 @@ class PhotoRepository(private val context: Context) {
 
     companion object {
         private const val TAG = "PhotoRepository"
-        private const val DAY_MS = 24L * 60 * 60 * 1000
         private const val RESYNC_MIN_MS = 10L * 60 * 1000
         private const val CACHE_BYTES = 400L * 1024 * 1024
         const val RECONNECT_MESSAGE = "The Facebook connection has expired. Open FB Photos and tap Reconnect."
@@ -162,7 +143,6 @@ class PhotoRepository(private val context: Context) {
             prefs.accessToken = info.token
             if (info.expiresAt > 0) prefs.tokenExpiresAt = info.expiresAt
             if (info.dataAccessExpiresAt > 0) prefs.dataAccessExpiresAt = info.dataAccessExpiresAt
-            prefs.lastTokenRefresh = System.currentTimeMillis()
         }
     }
 }

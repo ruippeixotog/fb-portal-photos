@@ -11,9 +11,9 @@ slideshow whenever the Portal is idle.
   to show the time and weather or the date each photo was posted.
 - Clock, date and current weather in the corner of the slideshow. Weather comes from Open-Meteo; the
   location (and °C/°F) from an IP lookup on ipwho.is, refreshed daily.
-- Keeps the login alive by extending the token daily, the same way Meta's Android SDK does
-  (`grant_type=fb_extend_sso_token`). That endpoint is undocumented; if it stops working, the app shows
-  a "Reconnect" banner and the user repeats the device login (about every 60 days).
+- A device login lasts about 60 days and can't be extended: Facebook rejects
+  `grant_type=fb_extend_sso_token` for it ("The access token was not obtained using single sign-on").
+  In the last week the slideshow shows a banner asking to renew, which repeats the device login.
 - Re-fetches the photo list every 6 hours (Facebook image URLs expire) and caches up to 400 MB of photos.
 
 ## Facebook setup

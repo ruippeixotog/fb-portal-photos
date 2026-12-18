@@ -115,6 +115,7 @@ object Screensaver {
     class BootReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             checkSoon(context)
+            SyncWorker.runNow(context)
         }
     }
 }

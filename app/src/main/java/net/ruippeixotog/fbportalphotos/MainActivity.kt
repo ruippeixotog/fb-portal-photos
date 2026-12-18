@@ -225,11 +225,15 @@ class MainActivity : Activity() {
         }
         card.addView(text(status, 18f, color = if (error != null && !syncing) red else grey))
 
-        val expiresSoon = prefs.tokenExpiresAt > 0 &&
-            prefs.tokenExpiresAt - System.currentTimeMillis() < 7 * DateUtils.DAY_IN_MILLIS
-        if (error == PhotoRepository.RECONNECT_MESSAGE || expiresSoon) {
-            if (expiresSoon && error == null) {
-                card.addView(text("The connection needs renewing soon.", 18f, color = red))
+        val daysLeft = prefs.daysUntilConnectionEnds
+        if (error == PhotoRepository.RECONNECT_MESSAGE || daysLeft != null) {
+            if (daysLeft != null && error == null) {
+                val whenText = when (daysLeft) {
+                    0 -> "today"
+                    1 -> "tomorrow"
+                    else -> "in $daysLeft days"
+                }
+                card.addView(text("Facebook asks you to renew the connection every two months. It ends $whenText.", 18f, color = red))
             }
             card.addView(space(12, add = false))
             card.addView(button("Reconnect", filled = true) { startLogin() })

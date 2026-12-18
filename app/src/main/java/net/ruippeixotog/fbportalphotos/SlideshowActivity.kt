@@ -159,9 +159,16 @@ class SlideshowActivity : Activity() {
     }
 
     private fun updateBanner() {
-        val error = prefs.lastError
-        banner.visibility = if (error == PhotoRepository.RECONNECT_MESSAGE) View.VISIBLE else View.GONE
-        banner.text = error
+        val days = prefs.daysUntilConnectionEnds
+        val text = when {
+            prefs.lastError == PhotoRepository.RECONNECT_MESSAGE -> prefs.lastError
+            days == null -> null
+            days == 0 -> "The Facebook connection ends today. Tap here to renew it."
+            days == 1 -> "The Facebook connection ends tomorrow. Tap here to renew it."
+            else -> "The Facebook connection ends in $days days. Tap here to renew it."
+        }
+        banner.text = text
+        banner.visibility = if (text != null) View.VISIBLE else View.GONE
     }
 
     private fun buildLayout(): View {

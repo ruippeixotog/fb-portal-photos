@@ -15,7 +15,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-/** Keeps the Facebook login extended and the photo list fresh in the background. */
+/** Keeps the photo list fresh in the background. */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         if (!Prefs(applicationContext).isConnected) return@withContext Result.success()

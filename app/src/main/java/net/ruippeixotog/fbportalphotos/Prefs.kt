@@ -28,10 +28,6 @@ class Prefs(context: Context) {
         get() = sp.getLong("dataAccessExpiresAt", 0)
         set(v) = sp.edit().putLong("dataAccessExpiresAt", v).apply()
 
-    var lastTokenRefresh: Long
-        get() = sp.getLong("lastTokenRefresh", 0)
-        set(v) = sp.edit().putLong("lastTokenRefresh", v).apply()
-
     var userName: String?
         get() = sp.getString("userName", null)
         set(v) = sp.edit().putString("userName", v).apply()
@@ -66,13 +62,31 @@ class Prefs(context: Context) {
         get() = sp.getString("lastError", null)
         set(v) = sp.edit().putString("lastError", v).apply()
 
+    /** When the login stops working: the earlier of the token and data-access expiry; 0 when unknown. */
+    val connectionEndsAt: Long
+        get() = listOf(tokenExpiresAt, dataAccessExpiresAt).filter { it > 0 }.minOrNull() ?: 0
+
+    /** Whole days until [connectionEndsAt] if that is within a week, otherwise null. */
+    val daysUntilConnectionEnds: Int?
+        get() {
+            val ends = connectionEndsAt
+            if (ends == 0L) return null
+            val left = ends - System.currentTimeMillis()
+            if (left > 7 * DAY_MS) return null
+            return (left / DAY_MS).toInt().coerceAtLeast(0)
+        }
+
     val isConnected: Boolean
         get() = accessToken != null
 
     fun clearSession() {
         sp.edit()
             .remove("token").remove("tokenExpiresAt").remove("dataAccessExpiresAt")
-            .remove("lastTokenRefresh").remove("userName").remove("lastError").remove("lastSync")
+            .remove("userName").remove("lastError").remove("lastSync")
             .apply()
+    }
+
+    private companion object {
+        const val DAY_MS = 24L * 60 * 60 * 1000
     }
 }

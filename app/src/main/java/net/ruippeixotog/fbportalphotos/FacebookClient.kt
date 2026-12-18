@@ -48,7 +48,7 @@ data class RemotePhoto(
 )
 
 /**
- * Minimal Graph API client covering device login, token extension and photo listing.
+ * Minimal Graph API client covering device login and photo listing.
  * All calls block; run them off the main thread.
  */
 object FacebookClient {
@@ -89,24 +89,6 @@ object FacebookClient {
                 else -> throw e
             }
         }
-    }
-
-    /**
-     * Extends a user token the same way Meta's Android SDK does once a day for its own logins
-     * (`grant_type=fb_extend_sso_token`). This is not a documented public endpoint and may stop working.
-     */
-    fun extendToken(token: String): TokenInfo {
-        val json = get(
-            "$base/oauth/access_token",
-            mapOf(
-                "grant_type" to "fb_extend_sso_token",
-                "client_id" to BuildConfig.FB_APP_ID,
-                "fields" to "access_token,expires_at,expires_in,data_access_expiration_time",
-                "access_token" to token,
-            ),
-        )
-        val newToken = json.optString("access_token").ifBlank { token }
-        return parseToken(json, newToken)
     }
 
     fun userName(token: String): String =
