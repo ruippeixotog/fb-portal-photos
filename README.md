@@ -24,9 +24,10 @@ creating the app, adding the photos permission, turning on device login, and add
 ## Build and install
 
 Needs JDK 17 and the Android SDK (`brew install --cask temurin@17 android-commandlinetools`).
+`gradle/gradle-daemon-jvm.properties` makes Gradle run the build on JDK 17 whichever `java` starts
+`./gradlew`; Gradle 8.11 does not run on newer JDKs such as 25.
 
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell pm grant net.ruippeixotog.fbportalphotos android.permission.WRITE_SECURE_SETTINGS

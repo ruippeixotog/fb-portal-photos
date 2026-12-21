@@ -70,21 +70,28 @@ Don't use or share the **App secret** (also under App settings → Basic). FB Ph
 
 ## Part F (optional): let other people connect their accounts
 
-Skip this if only you will use it. Each extra person needs a Facebook account and has to accept an
-invitation.
+Skip this if only you will use it. Each extra person needs a Facebook account, a free Meta developer
+account, and has to accept an invitation. The dashboard refuses to add anyone without a developer
+account ("A Facebook Developer Account is required to be added to an app").
 
-1. In the dashboard's left-hand menu, open **App roles → Roles**.
-2. Click **Add People**, choose **Tester**, and enter their name or Facebook username.
+1. The other person registers as a Meta developer, logged in to Facebook as themselves (a computer or a
+   phone's web browser):
+   1. Open https://developers.facebook.com and click **Get Started** (or **Log in**, then **Register**).
+   2. Accept Meta's Platform Terms and Developer Policies.
+   3. Verify the account when asked, usually with a code sent by SMS to their phone number, and confirm
+      their email address.
+   4. When asked what describes them best, pick any option (for example **Other**) and finish.
+2. In your dashboard's left-hand menu, open **App roles → Roles**.
+3. Click **Add People**, choose **Tester**, and enter their name or Facebook username.
    Most apps can have up to 50 Testers.
-3. The invited person accepts on Facebook (a browser works more reliably than the phone app):
-   1. Open https://www.facebook.com/settings/?tab=applications
-      (**Settings → Apps and Websites**).
-   2. In the **Requests** section, find the tester invitation for your Meta app.
-   3. Click **Accept**. Meta asks them to agree to its Platform Terms and to confirm they are working
-      on your behalf.
+4. The invited person accepts, logged in as themselves:
+   1. Open https://developers.facebook.com/requests/, or
+      https://www.facebook.com/settings/?tab=applications (**Settings → Apps and Websites → Requests**).
+   2. Find the tester invitation for your Meta app and click **Accept**. Meta asks them to agree to its
+      Platform Terms and to confirm they are working on your behalf.
 
-Testers don't need a developer account. Meta's terms say Testers should be people working with you on
-the app, so this suits family members helping you test it, not a public release.
+Meta's terms say Testers should be people working with you on the app, so this suits family members
+helping you test it, not a public release.
 
 ## Part G: connect on the Portal
 
