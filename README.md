@@ -51,3 +51,7 @@ launcher draws vector icons at 1x and scales them up:
 rsvg-convert -w 432 -h 432 art/icon_background.svg -o app/src/main/res/drawable-nodpi/ic_launcher_background.png
 rsvg-convert -w 432 -h 432 art/icon_foreground.svg -o app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
