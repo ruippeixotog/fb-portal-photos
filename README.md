@@ -3,6 +3,8 @@
 **FB Photos** is an Android app for a Facebook (Meta) Portal that shows your Facebook photos as a full-screen, shuffled
 slideshow whenever the Portal is idle.
 
+Not affiliated with or endorsed by Meta.
+
 - Connects with Facebook's device login: the Portal shows a code (and a QR code), you enter it at
   facebook.com/device on your phone.
 - The app icon opens the setup screen until Facebook is connected, and the slideshow after that.
@@ -26,6 +28,16 @@ creating the app, adding the photos permission, turning on device login, and add
 Needs JDK 17 and the Android SDK (`brew install --cask temurin@17 android-commandlinetools`).
 `gradle/gradle-daemon-jvm.properties` makes Gradle run the build on JDK 17 whichever `java` starts
 `./gradlew`; Gradle 8.11 does not run on newer JDKs such as 25.
+
+Before the first build:
+
+1. Copy `facebook.properties.example` to `facebook.properties` and fill in your Meta app's App ID and
+   client token (see [Facebook setup](#facebook-setup)). The file is git-ignored. Without it the app
+   builds but only shows a "no Facebook App ID" message.
+2. Point the build at the Android SDK, either with `ANDROID_HOME` or with a git-ignored
+   `local.properties` containing `sdk.dir=/opt/homebrew/share/android-commandlinetools`.
+
+Then, with the Portal connected over adb:
 
 ```bash
 ./gradlew assembleDebug
