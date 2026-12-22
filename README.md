@@ -1,9 +1,9 @@
 # meta-portal-fb-photos
 
+**This is an unofficial project. It is not affiliated with, endorsed by or supported by Meta.**
+
 **FB Photos** is an Android app for a Facebook (Meta) Portal that shows your Facebook photos as a full-screen, shuffled
 slideshow whenever the Portal is idle.
-
-Not affiliated with or endorsed by Meta.
 
 - Connects with Facebook's device login: the Portal shows a code (and a QR code), you enter it at
   facebook.com/device on your phone.
