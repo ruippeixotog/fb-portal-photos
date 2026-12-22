@@ -1,4 +1,4 @@
-# fb-portal-photos
+# meta-portal-fb-photos
 
 **FB Photos** is an Android app for a Facebook (Meta) Portal that shows your Facebook photos as a full-screen, shuffled
 slideshow whenever the Portal is idle.
@@ -42,7 +42,7 @@ Then, with the Portal connected over adb:
 ```bash
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell pm grant net.ruippeixotog.fbportalphotos android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant net.ruippeixotog.metaportalfbphotos android.permission.WRITE_SECURE_SETTINGS
 ```
 
 The last command lets the app's **Show photos when idle** button set itself as the Portal's screensaver.

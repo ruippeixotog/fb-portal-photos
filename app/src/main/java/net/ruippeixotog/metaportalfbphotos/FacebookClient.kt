@@ -1,4 +1,4 @@
-package net.ruippeixotog.fbportalphotos
+package net.ruippeixotog.metaportalfbphotos
 
 import org.json.JSONObject
 import java.io.IOException

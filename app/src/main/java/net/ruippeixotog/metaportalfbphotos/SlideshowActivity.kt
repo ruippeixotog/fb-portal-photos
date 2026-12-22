@@ -1,4 +1,4 @@
-package net.ruippeixotog.fbportalphotos
+package net.ruippeixotog.metaportalfbphotos
 
 import android.app.Activity
 import android.content.Intent
